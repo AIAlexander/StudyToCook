@@ -1,0 +1,115 @@
+
+[2026-01-31T23:00:34.469+08:00] [DishGenerate:Stage1]
+INPUT:
+{
+  "userId": "893d1df0-5465-439d-9b86-c8e4647d6d4c"
+}
+
+OUTPUT:
+{
+  "mealType": "lunch",
+  "option": "番茄",
+  "dish_points": 70
+}
+
+--------------------------------------------------------------------------------
+
+[2026-01-31T23:00:36.925+08:00] [DishGenerate:Stage2]
+INPUT:
+{
+  "model": "deepseek-chat",
+  "input": "作为一个精通中式料理的大厨，请根据用户的需求推荐 5 道不同的家常菜。\n    用餐类型：午餐\n    用户偏好：番茄\n    \n    请严格返回一个 JSON 对象，格式如下：\n    {\n      \"dishes\": [\"菜名1\", \"菜名2\", \"菜名3\", \"菜名4\", \"菜名5\"]\n    }\n    \n    推荐要随机一点，不要总是推荐重复的菜。"
+}
+
+OUTPUT:
+{
+  "output": "{\n    \"dishes\": [\"番茄炒蛋\", \"番茄牛腩\", \"番茄鱼片\", \"番茄豆腐煲\", \"番茄炒土豆丝\"]\n}",
+  "tokenUsage": {
+    "prompt_tokens": 125,
+    "completion_tokens": 38,
+    "total_tokens": 163
+  }
+}
+
+--------------------------------------------------------------------------------
+
+[2026-01-31T23:00:38.988+08:00] [DishGenerate:Stage3]
+INPUT:
+{
+  "query": "site:xiachufang.com 番茄炒蛋 做法"
+}
+
+OUTPUT:
+{
+  "resultCount": 2,
+  "results": [
+    {
+      "url": "https://m.xiachufang.com/recipe/105846863/",
+      "title": "番茄炒蛋（不放水没有葱）",
+      "score": 0.99996674,
+      "contentPreview": "番茄炒蛋（不放水没有葱）】01.把 切块，可以切成小块和大块各一半,11.把鸡蛋打散预备,21.锅烧热加油把小块番茄放入炒出汁加一丢丢糖然后捞出备用,31."
+    },
+    {
+      "url": "https://m.xiachufang.com/recipe/107279143/",
+      "title": "番茄炒蛋需要番茄酱的做法步骤",
+      "score": 0.99996173,
+      "contentPreview": "番茄2个洗净后切块，可以不用去皮备用。鸡蛋2个（小的就3个），加入盐少许、白醋几滴，打撒备用。香葱少许. 步骤2. 调酱汁：生抽1勺+番茄酱1勺+淀粉1勺+盐和白糖适量+水半碗."
+    }
+  ],
+  "error": null
+}
+
+--------------------------------------------------------------------------------
+
+[2026-01-31T23:00:56.545+08:00] [DishGenerate:Stage4]
+INPUT:
+{
+  "model": "deepseek-chat",
+  "input": "\n    目标菜品：番茄炒蛋\n    \n    以下是联网搜索到的参考资料（Search Results）：\n    [\n  {\n    \"url\": \"https://m.xiachufang.com/recipe/105846863/\",\n    \"title\": \"番茄炒蛋（不放水没有葱）\",\n    \"content\": \"番茄炒蛋（不放水没有葱）】01.把 切块，可以切成小块和大块各一半,11.把鸡蛋打散预备,21.锅烧热加油把小块番茄放入炒出汁加一丢丢糖然后捞出备用,31.\",\n    \"score\": 0.99996674,\n    \"raw_content\": null\n  },\n  {\n    \"url\": \"https://m.xiachufang.com/recipe/107279143/\",\n    \"title\": \"番茄炒蛋需要番茄酱的做法步骤\",\n    \"content\": \"番茄2个洗净后切块，可以不用去皮备用。鸡蛋2个（小的就3个），加入盐少许、白醋几滴，打撒备用。香葱少许. 步骤2. 调酱汁：生抽1勺+番茄酱1勺+淀粉1勺+盐和白糖适量+水半碗.\",\n    \"score\": 0.99996173,\n    \"raw_content\": null\n  }\n]\n    \n    请根据上述参考资料，结合以下规则生成详细菜谱。\n    \n    \n搜索结果筛选规则（强约束）\n\n仅采用：\n1. 有清晰文字步骤\n2. 用户反馈明确（做过人数 / 评分 / 评论）\n3. 以下情况 直接丢弃：\n   - 只有图片、无文字步骤\n   - 营销稿、软文、合集页\n   - 步骤缺失或明显不可复刻的内容\n\n使用规则说明\n1. 至少参考 1 个有效来源\n2. 若多个来源存在差异，仅用于交叉验证\n3. 搜索结果仅作为步骤校验与补充\n\n---------------------------------\n\n根据检索结果，按照以下结构生成详细菜谱(JSON格式)：\n\n```json\n{\n    \"title\": \"《{菜品名称}》\",\n    \"description\": \"[根据检索结果，简单描述菜品]\",\n    \"main_ingredients\": [\n        \"主要食材1\",\n        \"主要食材2\",\n        \"主要食材3\",\n        \"主要食材4\"\n    ],\n    \"ingredients\": [\n        {\n            \"name\": \"食材1\",\n            \"amount\": \"用量1\"\n        },\n        {\n            \"name\": \"食材2\",\n            \"amount\": \"用量2\"\n        }\n    ],\n    \"steps\": [\n        {\n            \"phase\": \"第一阶段\",\n            \"description\": \"[详细操作]\",\n            \"key_points\": [\n                \"关键点1\",\n                \"关键点2\"\n            ]\n        }\n    ],\n    \"tags\": [\n        \"用餐时段（早餐/午/晚餐）\",\n        \"主要食材（蔬菜/肉类/主食）\",\n        \"是否是汤（是则填'汤'，否则不填）\"\n    ],\n    \"tips\": [\n        \"注意事项1\",\n        \"注意事项2\"\n    ],\n    \"trick\": [\n        \"技巧说明\"\n    ]\n}\n```\n\n输出质量要求：\n\n1.菜谱内容要求\n- ✅ 食材用量必须精确（克、毫升、个等）\n- ✅ 每个步骤必须可操作\n- ✅ 技巧必须是实用的非显而易见的知识\n- ✅ 注意事项必须是真正容易出错的点\n- ✅ 标签生成要求（tags字段）：\n  - 第一项必须是：早餐 或 午/晚餐。\n  - 第二项必须是：蔬菜、肉类、或主食之一。\n  - 第三项：如果是汤类，必须包含\"汤\"标签。\n- ✅ main_ingredients 生成要求：\n  - 必须是长度为 4 的数组\n  - 仅填写食材名称，不要带用量/单位\n  - 按照用料重要程度排序，最主要的原料排在前面\n\n2. 禁止事项\n- ❌ 不要使用模糊用量（如\"适量\"、\"少许\"）除非确实因人而异\n- ❌ 不要省略关键步骤\n- ❌ 不要遗漏食材安全相关信息\n- ❌ 不要使用未经验证的来源\n\n    "
+}
+
+OUTPUT:
+{
+  "output": "{\n    \"title\": \"《番茄炒蛋》\",\n    \"description\": \"一道经典家常菜，以番茄和鸡蛋为主要食材，口味酸甜咸鲜，制作简单快捷。\",\n    \"main_ingredients\": [\"番茄\", \"鸡蛋\", \"食用油\", \"盐\"],\n    \"ingredients\": [\n        {\"name\": \"番茄\", \"amount\": \"2个\"},\n        {\"name\": \"鸡蛋\", \"amount\": \"2个（小鸡蛋可用3个）\"},\n        {\"name\": \"食用油\", \"amount\": \"15毫升\"},\n        {\"name\": \"盐\", \"amount\": \"3克\"},\n        {\"name\": \"白砂糖\", \"amount\": \"2克\"},\n        {\"name\": \"生抽\", \"amount\": \"5毫升（可选）\"},\n        {\"name\": \"白醋\", \"amount\": \"几滴（可选）\"}\n    ],\n    \"steps\": [\n        {\n            \"phase\": \"准备阶段\",\n            \"description\": \"将2个番茄洗净，切成小块（可部分切大块增加口感）。将2个鸡蛋打入碗中，加入3克盐和几滴白醋（可选，去腥增嫩），用筷子或打蛋器充分打散均匀。\",\n            \"key_points\": [\"番茄切块大小影响出汁和口感\", \"鸡蛋加盐打散时需充分混合\"]\n        },\n        {\n            \"phase\": \"烹饪阶段\",\n            \"description\": \"锅烧热后加入15毫升食用油，油热后倒入打散的鸡蛋液，用中火快速翻炒至凝固成块，盛出备用。同一锅中（可补少量油），放入切好的番茄块，中火翻炒至番茄变软出汁，加入2克白砂糖提鲜。将炒好的鸡蛋倒回锅中，与番茄混合翻炒均匀，可根据口味加入5毫升生抽调味，翻炒约30秒后即可关火出锅。\",\n            \"key_points\": [\"炒鸡蛋时火候不宜过大以免焦糊\", \"番茄炒至出汁后再混合鸡蛋\"]\n        }\n    ],\n    \"tags\": [\"午/晚餐\", \"蔬菜\", \"\"],\n    \"tips\": [\"番茄选择成熟度高的更易出汁\", \"鸡蛋液中加白醋可去除蛋腥味并使口感更嫩\", \"出锅前尝味调整盐量，避免过咸\"],\n    \"trick\": [\"炒番茄时加少量糖可中和酸味并提升鲜味，使整体风味更柔和\"]\n}",
+  "tokenUsage": {
+    "prompt_tokens": 921,
+    "completion_tokens": 515,
+    "total_tokens": 1436
+  }
+}
+
+--------------------------------------------------------------------------------
+
+[2026-01-31T23:00:57.469+08:00] [DishGenerate:Stage5]
+INPUT:
+{
+  "dishId": "23e8c762-0f79-4121-aa3f-27f2c6d81a68",
+  "dishName": "番茄炒蛋",
+  "model": "nano-banana-fast"
+}
+
+OUTPUT:
+{
+  "prompt": "Realistic food photography for a recipe card cover.\r\nA single finished dish, served in a simple bowl or plate.\r\nThe dish fills most of the frame, centered and clearly visible.\r\n\r\nSlightly angled top-down view (not flat lay).\r\nNatural lighting, soft shadows.\r\nRealistic textures, moist and appetizing, not exaggerated.\r\nClean and simple professional plating.\r\n\r\nNeutral or dark tabletop background with subtle blur.\r\nNo raw ingredients.\r\nNo cooking tools.\r\nNo hands.\r\nNo text.\r\nNo extra props or decorations.\r\n\r\nHigh realism, clean, natural, perfect for web recipe card display.\r\n\r\ndish_name: 番茄炒蛋\r\nMain ingredients: 番茄, 鸡蛋, 食用油, 盐.\r\n",
+  "promptLength": 633
+}
+
+--------------------------------------------------------------------------------
+
+[2026-01-31T23:01:13.618+08:00] [DishGenerate:Stage6]
+INPUT:
+{
+  "dishId": "23e8c762-0f79-4121-aa3f-27f2c6d81a68"
+}
+
+OUTPUT:
+{
+  "ok": true,
+  "remoteImageUrl": "https://file4.aitohumanize.com/file/05d8495b7b0e4d0caeace19d97b22362.png",
+  "objectKey": "dish/23e8c762-0f79-4121-aa3f-27f2c6d81a68.png",
+  "url": "http://alex-test.oss-cn-hangzhou.aliyuncs.com/dish/23e8c762-0f79-4121-aa3f-27f2c6d81a68.png",
+  "contentType": "image/png",
+  "size": 1672008
+}
+
+--------------------------------------------------------------------------------

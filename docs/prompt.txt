@@ -1,0 +1,20 @@
+Realistic food photography for a recipe card cover.
+A single finished dish, served in a simple bowl or plate.
+The dish fills most of the frame, centered and clearly visible.
+
+Slightly angled top-down view (not flat lay).
+Natural lighting, soft shadows.
+Realistic textures, moist and appetizing, not exaggerated.
+Clean and simple professional plating.
+
+Neutral or dark tabletop background with subtle blur.
+No raw ingredients.
+No cooking tools.
+No hands.
+No text.
+No extra props or decorations.
+
+High realism, clean, natural, perfect for web recipe card display.
+
+dish_name: {{dish_name}}
+Main ingredients: {{main_ingredients_1}}, {{main_ingredients_2}}, {{main_ingredients_3}}, {{main_ingredients_4}}.

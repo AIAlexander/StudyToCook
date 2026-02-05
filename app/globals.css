@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, "Noto Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --font-heading: ui-serif, Georgia, Cambria, "Times New Roman", Times, "Noto Serif SC", serif;
+
+    --background: 36 30% 96%;
+    --foreground: 20 10% 15%;
+    
+    --card: 36 30% 98%;
+    --card-foreground: 20 10% 15%;
+    
+    --popover: 36 30% 98%;
+    --popover-foreground: 20 10% 15%;
+    
+    --primary: 24 90% 55%;
+    --primary-foreground: 36 30% 98%;
+    
+    --secondary: 150 20% 90%;
+    --secondary-foreground: 150 30% 25%;
+    
+    --muted: 36 15% 85%;
+    --muted-foreground: 20 5% 45%;
+    
+    --accent: 24 80% 90%;
+    --accent-foreground: 24 90% 35%;
+    
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    
+    --border: 36 20% 85%;
+    --input: 36 20% 85%;
+    --ring: 24 90% 55%;
+    
+    --radius: 0.75rem;
+
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+  }
+
+  .dark {
+    --background: 20 10% 10%;
+    --foreground: 36 30% 90%;
+    
+    --card: 20 10% 12%;
+    --card-foreground: 36 30% 90%;
+    
+    --popover: 20 10% 12%;
+    --popover-foreground: 36 30% 90%;
+    
+    --primary: 24 90% 55%;
+    --primary-foreground: 0 0% 98%;
+    
+    --secondary: 150 20% 20%;
+    --secondary-foreground: 36 30% 90%;
+    
+    --muted: 20 10% 20%;
+    --muted-foreground: 36 10% 60%;
+    
+    --accent: 20 10% 20%;
+    --accent-foreground: 36 30% 90%;
+    
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    
+    --border: 20 10% 20%;
+    --input: 20 10% 20%;
+    --ring: 24 90% 55%;
+  }
+}
+
+@layer base {
+  html {
+    overflow-y: scroll;
+  }
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
